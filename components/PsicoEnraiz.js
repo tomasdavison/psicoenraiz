@@ -241,7 +241,7 @@ const MARKUP = `
           <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0 0 18px;">Podés consultar por algo que te preocupa, <strong style="font-weight:600; color:var(--ink);">un malestar que vuelve</strong> o una situación que te cuesta atravesar.</p>
           <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0 0 18px;">También pueden llegar <strong style="font-weight:600; color:var(--ink);">como pareja</strong>: porque las discusiones se repiten, sienten una distancia que antes no estaba o les cuesta hablar de algo sin terminar enfrentados. La terapia ofrece un espacio para <strong style="font-weight:600; color:var(--ink);">escuchar a ambos</strong> y trabajar sobre lo que sucede entre ustedes. También acompaño a parejas que viven afuera, o que están en países distintos y sostienen el vínculo a la distancia.</p>
           <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0 0 18px;">En el <strong style="font-weight:600; color:var(--ink);">primer encuentro</strong> conversamos sobre qué motiva la consulta y cómo podemos trabajar. Hay lugar para conocernos, hacer preguntas y pensar qué esperan de este espacio.</p>
-          <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0 0 18px;">Las <strong style="font-weight:600; color:var(--ink);">sesiones son virtuales y en español</strong>, estén en Argentina o en otro país. Si vivís afuera, buscamos juntos un horario que funcione en tu zona.</p>
+          <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0 0 18px;">Las <strong style="font-weight:600; color:var(--ink);">sesiones son virtuales y en español</strong>, estén en Argentina o en otro país. Si vivís afuera, el horario lo coordinamos juntos.</p>
         </div>
         <div data-reveal="">
           <div style="padding:clamp(24px,2.6vw,30px); border-radius:20px; background:var(--paper); border:1px solid var(--line); margin-bottom:24px;">
@@ -267,14 +267,14 @@ const MARKUP = `
       <div class="exterior-layout" data-m="two">
         <div class="exterior-intro" data-reveal="" data-m="sticky">
           <div class="eyebrow"><span></span>Terapia online desde el exterior</div>
-          <h2 id="exterior-heading">Lejos de casa, <em>en tu idioma</em>.</h2>
+          <h2 id="exterior-heading">Terapia en español,<br><em>estés donde estés</em>.</h2>
         </div>
         <div class="exterior-body" data-reveal="">
-          <p class="exterior-lead">Vivir en otro país también se siente. Hay cosas que se arman y otras que se extrañan: la familia, los códigos, esas palabras que no tienen traducción. A veces lo que pesa es la distancia. Otras veces es algo que ya venía de antes y sigue apareciendo, aunque el lugar haya cambiado.</p>
-          <p>Acompaño online, en español, a argentinos y latinos que viven en España, en el resto de Europa, en Estados Unidos, en México y en otros países.</p>
+          <p class="exterior-lead">Acompaño online a personas que viven fuera de Argentina y quieren hacer terapia en su idioma: argentinos que se fueron a vivir a otro país y latinos que viven en España, Estados Unidos, Europa o donde sea, hace poco o desde siempre.</p>
           <div class="exterior-points">
+            <p><strong>Si te fuiste a vivir afuera.</strong> También hay un espacio para pensar lo que implica la distancia y el desarraigo, atravesar el duelo migratorio y empezar de nuevo.</p>
             <p><strong>Parejas a la distancia.</strong> También trabajo con parejas que viven afuera y con parejas en las que cada uno está en un país distinto. La distancia también forma parte del vínculo, y se puede pensar juntos.</p>
-            <p><strong>Horarios.</strong> Tengo horarios flexibles, incluso temprano a la mañana (alrededor de las 8 de Argentina), así que buscamos un momento que te quede cómodo donde estés.</p>
+            <p><strong>Horarios.</strong> El horario lo coordinamos juntos.</p>
             <p><strong>Pago.</strong> El pago se coordina de forma simple desde cualquier país. Te paso los detalles cuando arrancamos.</p>
           </div>
           <div class="exterior-actions">

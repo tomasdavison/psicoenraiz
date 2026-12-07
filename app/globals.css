@@ -266,6 +266,8 @@ h1 .hero-kicker > span:last-child{ min-width:0; }
 .abroad-copy p:last-child{ margin-bottom:0; }
 .abroad-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:22px; }
 .abroad-lejos,.abroad-who{ border-top:1px solid var(--line); }
+.abroad-who h2{ margin-bottom:14px; }
+.who-intro{ max-width:46ch; margin:0 0 clamp(20px,3vh,32px); font-size:clamp(16px,1.3vw,18px); line-height:1.6; color:var(--ink-soft); }
 .who-list{ border-bottom:1px solid var(--line-strong); }
 .who-row{
   display:grid; grid-template-columns:auto 1fr; gap:clamp(16px,4vw,48px);

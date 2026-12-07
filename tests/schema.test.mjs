@@ -21,6 +21,7 @@ test("structured data names the license and publishes no price, phone, street or
     }
     const serialized = JSON.stringify(data);
     assert.match(serialized, /71604/);
+    assert.doesNotMatch(serialized, /alrededor de las 8|temprano a la mañana/);
     assert.doesNotMatch(serialized, /paypal|mercado pago|payoneer|western union|wise/i);
     assert.doesNotMatch(serialized, /\$\s?\d/);
   }
@@ -36,6 +37,9 @@ test("the landing FAQ schema uses the approved questions", () => {
     assert.equal(entity.acceptedAnswer.text, EXTERIOR_FAQS[index].answer);
   });
   assert.equal(homeJsonLd()["@graph"].some((node) => node["@type"] === "FAQPage"), false);
+  const hours = EXTERIOR_FAQS.find((item) => item.question.includes("diferencia horaria"));
+  assert.equal(hours.answer, "El horario lo coordinamos juntos, para que te quede cómodo donde vivís.");
+  assert.doesNotMatch(hours.answer, /\d|mañana|temprano/);
 });
 
 test("sitemap and robots expose only the home and the exterior page", () => {

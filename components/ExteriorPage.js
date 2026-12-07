@@ -87,7 +87,7 @@ export default function ExteriorPage() {
               <br />
               <em>estés donde estés</em>
             </h1>
-            <p>Soy Juliana Núñez Laya, psicóloga argentina. Acompaño online a argentinos y latinos que viven en otros países, en su idioma y con sus códigos.</p>
+            <p>Soy Juliana Núñez Laya, psicóloga argentina. Acompaño online, en español, a argentinos y latinos que viven en otros países, hace poco o desde siempre.</p>
             <div className="hero-actions">
               <a href="#contacto" data-contact-service="individual" className="h-dark pill">Contame qué te pasa <span aria-hidden="true">→</span></a>
             </div>
@@ -102,10 +102,19 @@ export default function ExteriorPage() {
 
         <section className="abroad-section abroad-lejos">
           <div className="abroad-wrap abroad-split" data-m="two">
-            <h2 className="abroad-sticky" data-m="sticky">Cuando estar lejos también <em>pesa</em></h2>
+            <h2 className="abroad-sticky" data-m="sticky">En español, <em>vivas donde vivas</em></h2>
             <div className="abroad-copy">
-              <p className="abroad-lead">Irse a vivir afuera puede ser una elección, una oportunidad o una necesidad. Muchas veces es todo eso junto. Y en el medio aparecen cosas que no siempre tienen lugar: extrañar, sentirse fuera de lugar, armar vínculos nuevos, sostener los de acá a la distancia.</p>
-              <p>A veces lo que trae a consulta es la migración. Otras veces es algo que ya venía de antes y que sigue insistiendo en otro país. En los dos casos, poder decirlo en tu idioma hace una diferencia.</p>
+              <p className="abroad-lead">Acompaño online a personas que viven fuera de Argentina y quieren hacer terapia en su idioma: argentinos que se fueron a vivir a otro país y latinos que viven en España, Estados Unidos, Europa o donde sea, hace poco o desde siempre.</p>
+              <p>A veces lo que trae a consulta es algo de la vida de ahora. Otras veces es algo que ya venía de antes y sigue apareciendo, aunque el lugar sea otro. En los dos casos, poder decirlo en tu idioma hace una diferencia.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="abroad-section abroad-couple">
+          <div className="abroad-wrap abroad-split" data-m="two">
+            <h2 className="abroad-sticky" data-m="sticky">Si te fuiste a <em>vivir afuera</em></h2>
+            <div className="abroad-copy">
+              <p>Si te fuiste a vivir afuera, también hay un espacio para pensar lo que implica la distancia y el desarraigo, atravesar el duelo migratorio y empezar de nuevo.</p>
             </div>
           </div>
         </section>
@@ -113,6 +122,7 @@ export default function ExteriorPage() {
         <section className="abroad-section abroad-who">
           <div className="abroad-wrap">
             <h2>Con quién <em>trabajo</em></h2>
+            <p className="who-intro">Personas que viven fuera de Argentina, se hayan ido o vivan ahí desde siempre.</p>
             <div className="who-list">
               <article className="who-row">
                 <span>01</span>
@@ -157,7 +167,7 @@ export default function ExteriorPage() {
             <h2>Cómo trabajamos <em>a distancia</em></h2>
             <div className="abroad-how-grid" data-m="two">
               <article className="how-card">
-                <p><strong>Horarios flexibles.</strong> Atiendo en distintos horarios, incluso temprano a la mañana (alrededor de las 8 de Argentina), así que buscamos un momento que te quede cómodo en tu zona.</p>
+                <p><strong>Horarios.</strong> El horario lo coordinamos juntos.</p>
               </article>
               <article className="how-card">
                 <p><strong>Pago simple.</strong> El pago se coordina de forma simple desde cualquier país. Te paso los detalles cuando arrancamos.</p>
@@ -174,8 +184,8 @@ export default function ExteriorPage() {
 
         <section className="abroad-section abroad-countries">
           <div className="abroad-wrap abroad-split" data-m="two">
-            <h2>Para argentinos en España, Estados Unidos, México y <em>otros países</em></h2>
-            <p>Ya sea que vivas en Madrid, Barcelona, Miami, Nueva York, Ciudad de México o en cualquier otro lugar, podemos trabajar online y en español. Soy psicóloga argentina y atiendo desde Argentina. Lo compartido, el idioma, los códigos y lo que significa haberse ido, también forma parte de la escucha.</p>
+            <h2>Para argentinos y latinos en España, Estados Unidos, México y <em>otros países</em></h2>
+            <p>Ya sea que vivas en Madrid, Barcelona, Miami, Nueva York, Ciudad de México o en cualquier otro lugar, hace poco o desde siempre, podemos trabajar online y en español. Soy psicóloga argentina y atiendo desde Argentina.</p>
           </div>
         </section>
 
