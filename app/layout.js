@@ -2,15 +2,7 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata = {
-  title: "Lic. Juliana Núñez Laya · psico.enraiz",
-  description:
-    "Psicología clínica con enfoque psicoanalítico integrativo. Atención online para adolescentes, adultos, parejas y familias. Supervisiones, charlas y talleres.",
-  openGraph: {
-    title: "Lic. Juliana Núñez Laya · psico.enraiz",
-    description:
-      "Psicología clínica con enfoque psicoanalítico integrativo. Atención online para adolescentes, adultos, parejas y familias. Supervisiones, charlas y talleres.",
-    type: "website",
-  },
+  metadataBase: new URL("https://www.psicoenraiz.com"),
 };
 
 export default function RootLayout({ children }) {

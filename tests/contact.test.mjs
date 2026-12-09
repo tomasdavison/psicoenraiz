@@ -27,6 +27,32 @@ test("changing to a clinical inquiry does not forward institutional details", ()
   assert.equal(fields._replyto, valid.email);
 });
 
+test("optional country is forwarded for therapy and dropped when the inquiry is institutional", () => {
+  const therapy = validateContact({ ...valid, service: "pareja", country: "  España  " });
+  assert.equal(therapy.data.country, "España");
+  assert.equal(contactEmailFields(therapy.data, therapy.service).País, "España");
+
+  const family = validateContact({ ...valid, service: "familias", country: "México" });
+  assert.equal(contactEmailFields(family.data, family.service).País, "México");
+
+  const supervision = validateContact({ ...valid, service: "supervision", country: "Estados Unidos" });
+  assert.equal(contactEmailFields(supervision.data, supervision.service).País, "Estados Unidos");
+
+  const school = validateContact({
+    ...valid,
+    service: "educacion",
+    organization: "Institución de prueba",
+    topic: "Comunicación",
+    country: "España",
+    location: "Madrid",
+  });
+  assert.equal(school.data.country, "");
+  const fields = contactEmailFields(school.data, school.service);
+  assert.equal(fields.País, undefined);
+  assert.equal(fields["Ciudad o país"], "Madrid");
+  assert.ok(validateContact({ ...valid, country: "x".repeat(81) }).error);
+});
+
 test("invalid addresses, service names, excessive text and spam fields are rejected", () => {
   for (const change of [{ email: "incorrecto" }, { email: "a@example.com\r\nInjected: yes" }, { service: "inventado" }, { message: "x".repeat(1201) }, { website: "spam" }]) {
     assert.ok(validateContact({ ...valid, ...change }).error);

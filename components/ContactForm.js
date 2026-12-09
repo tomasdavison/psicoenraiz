@@ -4,12 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { CONTACT_SERVICES } from "@/lib/contact.mjs";
 import { sendContact } from "@/lib/send-contact.mjs";
 
-export default function ContactForm() {
+const THERAPY_SERVICES = ["individual", "pareja", "familias"];
+
+export default function ContactForm({ countryField = "therapy" }) {
   const [service, setService] = useState("");
   const [state, setState] = useState("idle");
   const [error, setError] = useState("");
   const statusRef = useRef(null);
   const institutional = CONTACT_SERVICES.some(item => item.value === service && item.institutional);
+  const showCountry = !institutional && (countryField === "always" || THERAPY_SERVICES.includes(service));
 
   useEffect(() => {
     const preselect = event => {
@@ -80,6 +83,12 @@ export default function ContactForm() {
             <label htmlFor="contact-email">Email *</label>
             <input id="contact-email" name="email" type="email" autoComplete="email" maxLength={254} required />
           </div>
+          {showCountry && (
+            <div className="contact-field contact-wide">
+              <label htmlFor="contact-country">¿Desde qué país me escribís? <span>(opcional)</span></label>
+              <input id="contact-country" name="country" autoComplete="country-name" maxLength={80} />
+            </div>
+          )}
           {institutional && <>
             <div className="contact-institution-heading contact-wide">
               <span>Sobre la propuesta</span>

@@ -24,12 +24,13 @@ const MARKUP = `
       </svg>
       <span style="font-family:'Cormorant Garamond'; font-weight:500; font-size:20px; letter-spacing:.01em;">psico<span style="color:var(--terra-deep);">.</span>enraiz</span>
     </a>
-    <div data-navlinks="" style="display:flex; align-items:center; gap:clamp(16px,2.2vw,30px); font-size:13.5px; letter-spacing:.01em;">
+    <div data-navlinks="" style="display:flex; align-items:center; gap:clamp(10px,1.3vw,18px); font-size:13px; letter-spacing:.01em;">
       <a href="#enfoque" style="color:var(--ink-soft);">Enfoque</a>
       <a href="#especialidades" style="color:var(--ink-soft);">Especialidades</a>
       <a href="#supervision" style="color:var(--ink-soft);">Supervisión</a>
       <a href="#charlas" style="color:var(--ink-soft);">Escuelas y empresas</a>
       <a href="#sesiones" style="color:var(--ink-soft);">Sesiones</a>
+      <a href="#exterior" style="color:var(--ink-soft);">Desde el exterior</a>
       <a href="#contacto" class="h-dark" style="display:inline-flex; align-items:center; gap:7px; padding:9px 18px; border-radius:999px; background:var(--ink); color:var(--paper);">Escribime</a>
     </div>
     <button id="burger" data-burger="" style="display:none; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--line-strong); border-radius:999px; background:rgba(248,243,233,.6); color:var(--ink); cursor:pointer;">
@@ -45,6 +46,7 @@ const MARKUP = `
     <a href="#supervision" class="mm-link" style="font-family:'Cormorant Garamond'; font-size:38px; color:var(--ink); padding:8px 0;">Supervisión</a>
     <a href="#charlas" class="mm-link" style="font-family:'Cormorant Garamond'; font-size:38px; color:var(--ink); padding:8px 0;">Escuelas y empresas</a>
     <a href="#sesiones" class="mm-link" style="font-family:'Cormorant Garamond'; font-size:38px; color:var(--ink); padding:8px 0;">Sesiones</a>
+    <a href="#exterior" class="mm-link" style="font-family:'Cormorant Garamond'; font-size:38px; color:var(--ink); padding:8px 0;">Desde el exterior</a>
     <a href="#contacto" class="mm-link" style="font-family:'Cormorant Garamond'; font-size:38px; color:var(--terra-deep); padding:8px 0;"><em>Escribime</em></a>
   </div>
 
@@ -54,15 +56,17 @@ const MARKUP = `
     <!-- HERO -->
     <header data-m="hero-a" style="min-height:92svh; display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(20px,4vw,64px); align-items:center; align-content:start; padding:clamp(94px,11vh,126px) clamp(18px,4vw,56px) clamp(48px,7vh,80px);">
       <div style="max-width:760px;">
-        <div style="display:flex; align-items:center; gap:12px; margin-bottom:clamp(20px,4vh,40px);"><span style="width:34px; height:1px; background:var(--muted);"></span><span style="font-size:11.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);">Psicología clínica · Online</span></div>
         <h1 data-hero="" style="font-family:'Cormorant Garamond'; font-weight:400; font-size:clamp(46px,8.4vw,116px); line-height:.96; letter-spacing:-.015em; margin:0; color:var(--ink);">
+          <span class="hero-kicker"><span aria-hidden="true"></span><span>Psicóloga argentina · Terapia online en español</span></span>
           <span style="display:block; overflow:hidden;"><span data-line="" style="display:block;">Volver a la <em style="color:var(--terra-deep);">raíz</em></span></span>
           <span style="display:block; overflow:hidden;"><span data-line="" style="display:block;">de lo que <em style="color:var(--terra-deep);">duele</em></span></span>
           <span style="display:block; overflow:hidden;"><span data-line="" style="display:block;">e <em style="color:var(--terra-deep);">insiste</em>.</span></span>
         </h1>
         <p data-reveal="" style="max-width:44ch; margin:clamp(24px,4vh,40px) 0 0; font-size:clamp(16px,1.3vw,19px); line-height:1.6; color:var(--ink-soft);">Acompaño a adolescentes, adultos, parejas y familias a comprender lo que les pasa y trabajar sobre aquello que se repite en sus vínculos y en su vida.</p>
-        <div data-reveal="" style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:clamp(28px,4vh,40px);">
+        <p data-reveal="" style="max-width:48ch; margin:14px 0 0; font-size:clamp(16px,1.3vw,19px); line-height:1.6; color:var(--ink-soft);">Atiendo online en Argentina y también a argentinos y latinos que viven en otros países. Terapia en tu idioma, estés donde estés.</p>
+        <div data-reveal="" class="hero-actions" style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-top:clamp(28px,4vh,40px);">
           <a href="#contacto" data-contact-service="individual" class="h-dark" style="display:inline-flex; align-items:center; gap:9px; padding:14px 26px; border-radius:999px; background:var(--ink); color:var(--paper); font-size:14.5px;">Contame qué te pasa <span style="font-size:16px;">→</span></a>
+          <a href="/terapia-online-exterior" class="pill-ghost">¿Vivís afuera? Así trabajamos a distancia <span aria-hidden="true">→</span></a>
           <a href="https://instagram.com/psico.enraiz" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--ink-soft);"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"></rect><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5"></circle><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"></circle></svg>@psico.enraiz</a>
         </div>
         <p data-reveal="" style="margin:22px 0 0; max-width:52ch; font-size:13.5px; line-height:1.6;"><a href="#charlas" class="hero-organizations-link" style="color:var(--ink-soft); text-decoration:underline; text-underline-offset:4px;">Escuelas, empresas y organizaciones: conocé mis propuestas&nbsp;<span aria-hidden="true">→</span></a></p>
@@ -80,6 +84,7 @@ const MARKUP = `
     <div data-reveal="" style="display:flex; flex-wrap:wrap; gap:clamp(20px,4vw,56px); padding:0 clamp(18px,4vw,56px) clamp(48px,8vh,90px); border-bottom:1px solid var(--line); font-size:13px; color:var(--ink-soft);">
       <div><div style="font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Modalidad</div>Sesiones online</div>
       <div><div style="font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Atención</div>Adolescentes · Adultos · Parejas · Familias</div>
+      <div><div style="font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:6px;">Desde</div>Argentina y el exterior · en español</div>
     </div>
 
     <!-- MARQUEE -->
@@ -234,9 +239,9 @@ const MARKUP = `
           <div style="display:flex; align-items:center; gap:12px; margin-bottom:22px;"><span style="width:30px; height:1px; background:var(--muted);"></span><span style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);">SESIONES</span></div>
           <h2 style="font-family:'Cormorant Garamond'; font-weight:400; font-size:clamp(36px,4.6vw,64px); line-height:1; letter-spacing:-.01em; margin:0 0 22px;">Un espacio para <i style="color: #A87655">vos o para ustedes</i>.</h2>
           <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0 0 18px;">Podés consultar por algo que te preocupa, <strong style="font-weight:600; color:var(--ink);">un malestar que vuelve</strong> o una situación que te cuesta atravesar.</p>
-          <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0 0 18px;">También pueden llegar <strong style="font-weight:600; color:var(--ink);">como pareja</strong>: porque las discusiones se repiten, sienten una distancia que antes no estaba o les cuesta hablar de algo sin terminar enfrentados. La terapia ofrece un espacio para <strong style="font-weight:600; color:var(--ink);">escuchar a ambos</strong> y trabajar sobre lo que sucede entre ustedes.</p>
+          <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0 0 18px;">También pueden llegar <strong style="font-weight:600; color:var(--ink);">como pareja</strong>: porque las discusiones se repiten, sienten una distancia que antes no estaba o les cuesta hablar de algo sin terminar enfrentados. La terapia ofrece un espacio para <strong style="font-weight:600; color:var(--ink);">escuchar a ambos</strong> y trabajar sobre lo que sucede entre ustedes. También acompaño a parejas que viven afuera, o que están en países distintos y sostienen el vínculo a la distancia.</p>
           <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0 0 18px;">En el <strong style="font-weight:600; color:var(--ink);">primer encuentro</strong> conversamos sobre qué motiva la consulta y cómo podemos trabajar. Hay lugar para conocernos, hacer preguntas y pensar qué esperan de este espacio.</p>
-          <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0 0 18px;">Las <strong style="font-weight:600; color:var(--ink);">sesiones son virtuales</strong>, estén en Argentina o en otro país.</p>
+          <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0 0 18px;">Las <strong style="font-weight:600; color:var(--ink);">sesiones son virtuales y en español</strong>, estén en Argentina o en otro país. Si vivís afuera, el horario lo coordinamos juntos.</p>
         </div>
         <div data-reveal="">
           <div style="padding:clamp(24px,2.6vw,30px); border-radius:20px; background:var(--paper); border:1px solid var(--line); margin-bottom:24px;">
@@ -257,13 +262,36 @@ const MARKUP = `
       </div>
     </section>
 
+    <!-- DESDE EL EXTERIOR -->
+    <section id="exterior" class="exterior-section" aria-labelledby="exterior-heading">
+      <div class="exterior-layout" data-m="two">
+        <div class="exterior-intro" data-reveal="" data-m="sticky">
+          <div class="eyebrow"><span></span>Terapia online desde el exterior</div>
+          <h2 id="exterior-heading">Terapia en español,<br><em>estés donde estés</em>.</h2>
+        </div>
+        <div class="exterior-body" data-reveal="">
+          <p class="exterior-lead">Acompaño online a personas que viven fuera de Argentina y quieren hacer terapia en su idioma: argentinos que se fueron a vivir a otro país y latinos que viven en España, Estados Unidos, Europa o donde sea, hace poco o desde siempre.</p>
+          <div class="exterior-points">
+            <p><strong>Si te fuiste a vivir afuera.</strong> También hay un espacio para pensar lo que implica la distancia y el desarraigo, atravesar el duelo migratorio y empezar de nuevo.</p>
+            <p><strong>Parejas a la distancia.</strong> También trabajo con parejas que viven afuera y con parejas en las que cada uno está en un país distinto. La distancia también forma parte del vínculo, y se puede pensar juntos.</p>
+            <p><strong>Horarios.</strong> El horario lo coordinamos juntos.</p>
+            <p><strong>Pago.</strong> El pago se coordina de forma simple desde cualquier país. Te paso los detalles cuando arrancamos.</p>
+          </div>
+          <div class="exterior-actions">
+            <a href="#contacto" class="h-dark pill">Contame desde dónde me escribís <span aria-hidden="true">→</span></a>
+            <a href="/terapia-online-exterior" class="exterior-more">Más sobre la terapia desde el exterior <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SOBRE MÍ -->
     <section id="sobre-mi" style="padding:clamp(64px,12vh,150px) clamp(18px,4vw,56px); background:var(--paper); border-top:1px solid var(--line);">
       <div data-m="two" style="display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(28px,5vw,72px); align-items:center;">
         <div data-reveal="">
           <div style="display:flex; align-items:center; gap:12px; margin-bottom:22px;"><span style="width:30px; height:1px; background:var(--muted);"></span><span style="font-size:11px; letter-spacing:.24em; text-transform:uppercase; color:var(--muted);">Sobre mí</span></div>
           <h2 style="font-family:'Cormorant Garamond'; font-weight:400; font-size:clamp(36px,4.6vw,64px); line-height:1.04; letter-spacing:-.01em; margin:0 0 24px;">Quién está detrás de la <em style="color:var(--terra-deep);">escucha</em>.</h2>
-          <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0 0 18px;">Soy Juliana Núñez Laya, licenciada en Psicología. Trabajo desde una orientación psicoanalítica con una mirada integrativa y acompaño procesos individuales, de pareja y familiares.</p>
+          <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0 0 18px;">Soy Juliana Núñez Laya, licenciada en Psicología (M.N. 71604). Trabajo desde una orientación psicoanalítica con una mirada integrativa y acompaño procesos individuales, de pareja y familiares.</p>
           <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0 0 18px;">A lo largo de estos años, el estudio y la <strong>formación continua</strong> fueron una parte central de mi recorrido. Realicé un posgrado en <strong>Terapia de Pareja y Familia</strong> y también me formé en <strong>selección de personal</strong>, ampliando mi trabajo hacia el ámbito laboral y las organizaciones. Actualmente curso <strong>dos posgrados en simultáneo</strong> para seguir profundizando y enriqueciendo mi práctica.</p>
           <p style="font-size:15px; line-height:1.65; color:var(--ink-soft); max-width:48ch; margin:0;">Concibo la terapia como un espacio de escucha, elaboración y encuentro con aquello que muchas veces se repite sin que podamos comprender por qué.</p>
         </div>
@@ -288,7 +316,7 @@ const MARKUP = `
             <a href="#contacto" data-contact-service="empresas">Empresas y organizaciones <span aria-hidden="true">↗</span></a>
             <a href="#contacto" data-contact-service="educacion">Escuelas e instituciones <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="contact-aside">Este formulario es para consultas iniciales y propuestas de trabajo. No es un canal de atención de urgencias.</p>
+          <p class="contact-aside">Este formulario es para consultas iniciales y propuestas de trabajo. No es un canal de atención de urgencias. Si estás fuera de Argentina y atravesás una urgencia, comunicate con el servicio de emergencias de tu país.</p>
           <div class="contact-alternatives">
             <a href="mailto:lic.juliana.nl@gmail.com">También podés escribirme por email</a>
             <div><a href="https://instagram.com/psico.enraiz" target="_blank" rel="noopener">Instagram</a><span aria-hidden="true">·</span><a href="https://www.linkedin.com/in/juliana-nu%C3%B1ez-laya-8b7451181/" target="_blank" rel="noopener">LinkedIn</a></div>
@@ -303,13 +331,13 @@ const MARKUP = `
       <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:30px; flex-wrap:wrap; padding-bottom:36px; border-bottom:1px solid var(--line);">
         <div style="font-family:'Cormorant Garamond'; font-size:clamp(30px,4vw,52px); line-height:1; color:var(--ink);">Volver a la <em style="color:var(--terra-deep);">raíz</em>.</div>
         <div style="display:flex; gap:clamp(24px,4vw,56px); flex-wrap:wrap; font-size:13.5px;">
-          <div style="display:flex; flex-direction:column; gap:9px;"><span style="font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted);">Secciones</span><a href="#enfoque" style="color:var(--ink-soft);">Enfoque</a><a href="#especialidades" style="color:var(--ink-soft);">Especialidades</a><a href="#supervision" style="color:var(--ink-soft);">Supervisión</a><a href="#charlas" style="color:var(--ink-soft);">Escuelas y empresas</a><a href="#sesiones" style="color:var(--ink-soft);">Sesiones</a></div>
+          <div style="display:flex; flex-direction:column; gap:9px;"><span style="font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted);">Secciones</span><a href="#enfoque" style="color:var(--ink-soft);">Enfoque</a><a href="#especialidades" style="color:var(--ink-soft);">Especialidades</a><a href="#supervision" style="color:var(--ink-soft);">Supervisión</a><a href="#charlas" style="color:var(--ink-soft);">Escuelas y empresas</a><a href="#sesiones" style="color:var(--ink-soft);">Sesiones</a><a href="#exterior" style="color:var(--ink-soft);">Desde el exterior</a></div>
           <div style="display:flex; flex-direction:column; gap:9px;"><span style="font-size:10.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted);">Encontrame</span><a href="#contacto" style="color:var(--ink-soft);">Formulario de contacto</a><a href="https://instagram.com/psico.enraiz" target="_blank" rel="noopener" style="color:var(--ink-soft);">Instagram</a><a href="mailto:lic.juliana.nl@gmail.com" style="color:var(--ink-soft);">Email</a><a href="https://www.linkedin.com/in/juliana-nu%C3%B1ez-laya-8b7451181/" target="_blank" rel="noopener" style="color:var(--ink-soft);">LinkedIn</a></div>
         </div>
       </div>
       <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:22px; font-size:12px; color:var(--muted);">
-        <span>© 2026 Lic. Juliana Núñez Laya · Modalidad online</span>
-        <span>Psicología integrativa · CABA, Argentina</span>
+        <span>© 2026 Lic. Juliana Núñez Laya · Lic. en Psicología · M.N. 71604</span>
+        <span>Psicología integrativa · Desde CABA, Argentina · Online para Argentina y el exterior</span>
       </div>
     </footer>
   </main>
