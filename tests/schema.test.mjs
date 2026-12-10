@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { EXTERIOR_FAQS, exteriorJsonLd, homeJsonLd, robotsPolicy, sitemapEntries } from "../lib/seo.mjs";
+import { ebookMeta, EXTERIOR_FAQS, exteriorJsonLd, homeJsonLd, INSTAGRAM_URL, robotsPolicy, sitemapEntries } from "../lib/seo.mjs";
 
 function keysOf(value, found = []) {
   if (Array.isArray(value)) value.forEach((item) => keysOf(item, found));
@@ -42,12 +42,26 @@ test("the landing FAQ schema uses the approved questions", () => {
   assert.doesNotMatch(hours.answer, /\d|mañana|temprano/);
 });
 
-test("sitemap and robots expose only the home and the exterior page", () => {
+test("sitemap and robots expose the public pages", () => {
   assert.deepEqual(sitemapEntries().map((entry) => entry.url), [
     "https://www.psicoenraiz.com/",
     "https://www.psicoenraiz.com/terapia-online-exterior",
+    "https://www.psicoenraiz.com/ebook-mesa",
   ]);
   const policy = robotsPolicy();
   assert.equal(policy.rules.allow, "/");
   assert.equal(policy.sitemap, "https://www.psicoenraiz.com/sitemap.xml");
+});
+
+test("ebook page metadata names the book and stays within a search snippet", () => {
+  assert.equal(ebookMeta.title, "La mesa de las fiestas · Ebook de Juliana Nuñez Laya | Psico en Raíz");
+  assert.equal(ebookMeta.canonical, "https://www.psicoenraiz.com/ebook-mesa");
+  assert.equal(
+    ebookMeta.description,
+    "La mesa ya está puesta. Un cuaderno para mirar eso que vuelve en diciembre cuando volvemos a la familia."
+  );
+  assert.ok(ebookMeta.description.length <= 155);
+  assert.equal(INSTAGRAM_URL, "https://instagram.com/psico.enraiz");
+  assert.ok(homeJsonLd()["@graph"][0].sameAs.includes(INSTAGRAM_URL));
+  assert.doesNotMatch(`${ebookMeta.title} ${ebookMeta.description}`, /oferta|últimos días|no te lo pierdas/i);
 });
