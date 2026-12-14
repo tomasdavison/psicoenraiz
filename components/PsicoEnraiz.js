@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import ContactForm from "./ContactForm";
+import { COVER_SRC, COVER_WEBP } from "@/lib/ebook-mesa.mjs";
 
 const MARKUP = `
 <div style="position:relative; min-height:100vh; background:var(--bg); overflow-x:clip;">
@@ -31,6 +32,7 @@ const MARKUP = `
       <a href="#charlas" style="color:var(--ink-soft);">Escuelas y empresas</a>
       <a href="#sesiones" style="color:var(--ink-soft);">Sesiones</a>
       <a href="#exterior" style="color:var(--ink-soft);">Desde el exterior</a>
+      <a href="/ebook-mesa" style="color:var(--ink-soft);">Ebook</a>
       <a href="#contacto" class="h-dark" style="display:inline-flex; align-items:center; gap:7px; padding:9px 18px; border-radius:999px; background:var(--ink); color:var(--paper);">Escribime</a>
     </div>
     <button id="burger" data-burger="" style="display:none; align-items:center; justify-content:center; width:44px; height:44px; border:1px solid var(--line-strong); border-radius:999px; background:rgba(248,243,233,.6); color:var(--ink); cursor:pointer;">
@@ -47,6 +49,7 @@ const MARKUP = `
     <a href="#charlas" class="mm-link" style="font-family:'Cormorant Garamond'; font-size:38px; color:var(--ink); padding:8px 0;">Escuelas y empresas</a>
     <a href="#sesiones" class="mm-link" style="font-family:'Cormorant Garamond'; font-size:38px; color:var(--ink); padding:8px 0;">Sesiones</a>
     <a href="#exterior" class="mm-link" style="font-family:'Cormorant Garamond'; font-size:38px; color:var(--ink); padding:8px 0;">Desde el exterior</a>
+    <a href="/ebook-mesa" class="mm-link" style="font-family:'Cormorant Garamond'; font-size:38px; color:var(--ink); padding:8px 0;">Ebook</a>
     <a href="#contacto" class="mm-link" style="font-family:'Cormorant Garamond'; font-size:38px; color:var(--terra-deep); padding:8px 0;"><em>Escribime</em></a>
   </div>
 
@@ -94,6 +97,28 @@ const MARKUP = `
         <span aria-hidden="true" style="display:flex; align-items:center; font-family:'Cormorant Garamond'; font-style:italic; font-weight:300; font-size:clamp(30px,5vw,64px); color:var(--sage-deep); white-space:nowrap;">psicología integrativa&nbsp;<span style="color:var(--terra);">·</span>&nbsp;vínculos&nbsp;<span style="color:var(--terra);">·</span>&nbsp;identidad&nbsp;<span style="color:var(--terra);">·</span>&nbsp;ansiedad&nbsp;<span style="color:var(--terra);">·</span>&nbsp;parejas&nbsp;<span style="color:var(--terra);">·</span>&nbsp;duelos&nbsp;<span style="color:var(--terra);">·</span>&nbsp;autoestima&nbsp;<span style="color:var(--terra);">·</span>&nbsp;</span>
       </div>
     </div>
+
+    <!-- EBOOK -->
+    <section id="ebook" class="home-ebook" aria-labelledby="home-ebook-title">
+      <div class="home-ebook-layout">
+        <figure class="home-ebook-cover" data-reveal="">
+          <picture>
+            <source srcset="${COVER_WEBP}" type="image/webp">
+            <img src="${COVER_SRC}" alt="Tapa de La mesa de las fiestas" width="1200" height="1703">
+          </picture>
+        </figure>
+        <div class="home-ebook-copy" data-reveal="">
+          <div class="eyebrow"><span></span>Ebook</div>
+          <h2 id="home-ebook-title">La mesa de las <em>fiestas</em></h2>
+          <p class="home-ebook-subtitle">Lo que vuelve cuando volvemos a la familia</p>
+          <p class="home-ebook-lead">Un cuaderno para atravesar las fiestas en familia, estés cerca o lejos.</p>
+          <p>Para quien se sienta a esa mesa y para quien la mira desde otro país.</p>
+          <div class="home-ebook-actions">
+            <a href="/ebook-mesa" class="h-dark pill">Ver el ebook <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- ENFOQUE -->
     <section id="enfoque" data-m="two" style="display:grid; grid-template-columns:1fr 1fr; gap:clamp(28px,5vw,80px); padding:clamp(64px,12vh,150px) clamp(18px,4vw,56px); align-items:start;">
