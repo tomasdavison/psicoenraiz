@@ -498,3 +498,43 @@ h1 .hero-kicker > span:last-child{ min-width:0; }
   .ebook-chapters li{ grid-template-columns:2.1rem minmax(0,1fr); gap:8px; }
   .ebook-hero h1{ font-size:42px; }
 }
+
+/* Home: the ebook sits after the opening band, in the same type and color. */
+.home-ebook{
+  padding:clamp(56px,9vh,100px) clamp(18px,4vw,56px);
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+}
+.home-ebook-layout{
+  max-width:1100px; margin:0 auto;
+  display:grid; gap:clamp(28px,4vw,72px); align-items:center;
+}
+.home-ebook-cover{ margin:0; width:min(62vw,260px); }
+.home-ebook-cover picture{ display:block; }
+.home-ebook-cover img{
+  display:block; width:100%; height:auto; aspect-ratio:1200/1703; object-fit:contain;
+  background:var(--bg); border:1px solid var(--line); border-radius:6px;
+  box-shadow:0 1px 0 rgba(42,38,32,.04), 12px 18px 36px rgba(42,38,32,.1);
+}
+.home-ebook h2{
+  font-family:"Cormorant Garamond",serif; font-weight:400;
+  font-size:clamp(40px,6vw,64px); line-height:.98; letter-spacing:-.015em;
+  margin:0; color:var(--ink);
+}
+.home-ebook h2 em{ color:#42513a; }
+.home-ebook-subtitle{
+  max-width:22em; margin:12px 0 0;
+  font-family:"Cormorant Garamond",serif; font-style:italic; font-weight:400;
+  font-size:clamp(20px,2.2vw,28px); line-height:1.25; color:var(--ink-soft);
+}
+.home-ebook-copy p{
+  max-width:42ch; margin:14px 0 0;
+  font-size:clamp(15.5px,1.2vw,17px); line-height:1.65; color:var(--ink-soft);
+}
+.home-ebook-lead{ margin-top:20px !important; color:var(--ink) !important; }
+.home-ebook-actions{ display:flex; flex-wrap:wrap; margin-top:22px; }
+@media (min-width:861px){
+  .home-ebook-layout{ grid-template-columns:minmax(0,1.15fr) minmax(200px,.72fr); }
+  .home-ebook-copy{ order:1; }
+  .home-ebook-cover{ order:2; width:min(100%,320px); justify-self:end; }
+}
