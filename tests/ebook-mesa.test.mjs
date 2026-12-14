@@ -8,7 +8,9 @@ import {
   LAUNCH_ENDS_AT,
   LAUNCH_NOTE,
   LAUNCH_PRICE,
+  checkoutLink,
   MP_LINK,
+  MP_LINK_REGULAR,
   priceDisplay,
   REGULAR_PRICE,
 } from "../lib/ebook-mesa.mjs";
@@ -33,7 +35,8 @@ test("the sales page keeps the approved copy and a single placeholder checkout l
   assert.equal(ebookCopy.note, "Este cuaderno no es una terapia ni la reemplaza.");
   assert.equal(ebookCopy.thanks, "Gracias por tu compra. Completá estos datos y adjuntá el comprobante; te mando el PDF a tu mail.");
   assert.equal(ebookCopy.confirmation, "Listo, me llegó. En breve te mando el PDF a tu mail.");
-  assert.equal(MP_LINK, "https://REEMPLAZAR-LINK-DE-MERCADO-PAGO");
+  assert.equal(MP_LINK, "https://mpago.la/1h9zq5x");
+  assert.equal(MP_LINK_REGULAR, "");
   assert.equal(COVER_SRC, "/ebook-mesa/tapa.jpg");
   assert.equal(ebookCoverImage.url, "https://www.psicoenraiz.com/ebook-mesa/tapa.jpg");
   assert.equal(INSTAGRAM_URL, "https://instagram.com/psico.enraiz");
@@ -66,10 +69,25 @@ test("the launch price switches off after 23:59:59 Argentina time on 23/12/2026"
   assert.doesNotMatch(JSON.stringify(after), /16\.000|lanzamiento/);
 });
 
+test("both buy buttons follow the price and keep the launch link until the regular one exists", () => {
+  const during = "2026-12-14T12:00:00-03:00";
+  const after = "2026-12-24T00:00:00-03:00";
+  assert.equal(checkoutLink(during), MP_LINK);
+  assert.equal(checkoutLink(during, "https://mpago.la/regular"), MP_LINK);
+  assert.equal(checkoutLink(after), MP_LINK);
+  assert.equal(checkoutLink(after, ""), MP_LINK);
+  assert.equal(checkoutLink(after, "   "), MP_LINK);
+  assert.equal(checkoutLink(after, null), MP_LINK);
+  assert.equal(checkoutLink(after, "https://mpago.la/regular"), "https://mpago.la/regular");
+  assert.equal(checkoutLink(LAUNCH_ENDS_AT, "https://mpago.la/regular"), MP_LINK);
+  assert.match(pageSource, /checkoutLink/);
+  assert.equal(pageSource.match(/<BuyLink href=\{buyHref\} \/>/g).length, 2);
+});
+
 test("the page uses the real cover, the dated price and the receipt form", () => {
   assert.match(pageSource, /COVER_SRC/);
   assert.match(pageSource, /COVER_WEBP/);
-  assert.match(pageSource, /MP_LINK/);
+  assert.match(pageSource, /checkoutLink/);
   assert.match(pageSource, /initialLaunch/);
   assert.match(pageSource, /isLaunchPrice/);
   assert.match(pageSource, /href="\/ebook-mesa\/gracias"/);

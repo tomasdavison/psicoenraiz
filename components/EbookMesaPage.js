@@ -2,24 +2,18 @@
 
 import { useEffect, useState } from "react";
 import EbookFrame from "./EbookFrame";
-import { COVER_SRC, COVER_WEBP, ebookCopy, isLaunchPrice, LAUNCH_ENDS_AT, MP_LINK, priceDisplay } from "@/lib/ebook-mesa.mjs";
+import { checkoutLink, COVER_SRC, COVER_WEBP, ebookCopy, isLaunchPrice, LAUNCH_ENDS_AT, priceDisplay } from "@/lib/ebook-mesa.mjs";
 import { INSTAGRAM_URL } from "@/lib/seo.mjs";
 
-function BuyLink() {
+function BuyLink({ href }) {
   return (
-    <a className="h-dark pill ebook-buy" href={MP_LINK} target="_blank" rel="noopener">
+    <a className="h-dark pill ebook-buy" href={href} target="_blank" rel="noopener">
       {ebookCopy.buy} <span aria-hidden="true">→</span>
     </a>
   );
 }
 
-function EbookPrice({ initialLaunch }) {
-  const [launch, setLaunch] = useState(initialLaunch);
-
-  useEffect(() => {
-    setLaunch(isLaunchPrice(new Date()));
-  }, []);
-
+function EbookPrice({ launch }) {
   const price = priceDisplay(launch ? LAUNCH_ENDS_AT : "2026-12-24T00:00:00-03:00");
 
   return (
@@ -34,6 +28,14 @@ function EbookPrice({ initialLaunch }) {
 }
 
 export default function EbookMesaPage({ initialLaunch }) {
+  const [launch, setLaunch] = useState(initialLaunch);
+  const when = launch ? LAUNCH_ENDS_AT : "2026-12-24T00:00:00-03:00";
+  const buyHref = checkoutLink(when);
+
+  useEffect(() => {
+    setLaunch(isLaunchPrice(new Date()));
+  }, []);
+
   return (
     <EbookFrame>
       <header className="ebook-hero">
@@ -46,7 +48,7 @@ export default function EbookMesaPage({ initialLaunch }) {
           </h1>
           <p className="ebook-subtitle">{ebookCopy.subtitle}</p>
           <div className="hero-actions">
-            <BuyLink />
+            <BuyLink href={buyHref} />
           </div>
         </div>
         <figure className="ebook-cover">
@@ -83,9 +85,9 @@ export default function EbookMesaPage({ initialLaunch }) {
       <section className="ebook-section ebook-price" aria-labelledby="precio-heading">
         <div className="ebook-wrap">
           <h2 id="precio-heading">{ebookCopy.priceHeading}</h2>
-          <EbookPrice initialLaunch={initialLaunch} />
+          <EbookPrice launch={launch} />
           <div className="ebook-price-actions">
-            <BuyLink />
+            <BuyLink href={buyHref} />
           </div>
         </div>
       </section>
