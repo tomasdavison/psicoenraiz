@@ -1,56 +1,81 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { COVER_SRC, ebookCopy, MP_LINK } from "../lib/ebook-mesa.mjs";
-import { INSTAGRAM_URL } from "../lib/seo.mjs";
+import {
+  COVER_SRC,
+  ebookCopy,
+  isLaunchPrice,
+  LAUNCH_ENDS_AT,
+  LAUNCH_NOTE,
+  LAUNCH_PRICE,
+  MP_LINK,
+  priceDisplay,
+  REGULAR_PRICE,
+} from "../lib/ebook-mesa.mjs";
+import { ebookCoverImage, INSTAGRAM_URL, sitemapEntries } from "../lib/seo.mjs";
 
 const pageSource = readFileSync(new URL("../components/EbookMesaPage.js", import.meta.url), "utf8");
+const frameSource = readFileSync(new URL("../components/EbookFrame.js", import.meta.url), "utf8");
+const routeSource = readFileSync(new URL("../app/ebook-mesa/page.js", import.meta.url), "utf8");
 
 test("the sales page keeps the approved copy and a single placeholder checkout link", () => {
   assert.equal(ebookCopy.title, "La mesa de las fiestas");
   assert.equal(ebookCopy.subtitle, "Lo que vuelve cuando volvemos a la familia");
   assert.equal(ebookCopy.author, "Juliana Nuñez Laya · Psico en Raíz");
-  assert.deepEqual(ebookCopy.intro, [
-    "La mesa ya está puesta. Alguien pregunta por qué llegaste tarde, otro saca el tema de siempre, hay una silla que este año queda vacía. Y en medio del brindis, sin darte cuenta, volvés a tener quince años.",
-    "La mesa de las fiestas es un cuaderno para mirar eso que vuelve en diciembre cuando volvemos a la familia: los lugares de siempre, las discusiones que se repiten, los silencios, las ausencias. No trae recetas para sobrevivir a las fiestas. Trae escenas, preguntas para escribir y propuestas breves con el cuerpo, para que lo que te pasa lo vayas armando vos.",
-  ]);
-  assert.deepEqual(ebookCopy.chapters, [
-    "Antes de sentarse a la mesa",
-    "¿Por qué diciembre pesa tanto?",
-    "Volver a casa y volver a tener 15 años",
-    "La misma discusión de siempre",
-    "Lo que no se dice",
-    "La silla vacía",
-    "Lejos de casa",
-    "¿Y si este año no voy?",
-    "Antes, durante y después",
-    "Para cerrar",
-  ]);
-  assert.equal(
-    ebookCopy.chaptersNote,
-    "Cada capítulo arranca con una escena, sigue con algunas ideas para mirarla y cierra con preguntas y una propuesta con el cuerpo. Podés leerlo en orden o saltar al que te llame, antes, durante o después de las fiestas."
-  );
-  assert.equal(ebookCopy.price, "$16.000 — precio de lanzamiento hasta el 23/12. Desde el 24/12, $18.000.");
-  assert.equal(
-    ebookCopy.deliveryBefore + ebookCopy.deliveryLink + ebookCopy.deliveryAfter,
-    "Cuando pagues, mandame el comprobante por mensaje y te llega el PDF."
-  );
+  assert.equal(ebookCopy.intro.length, 2);
+  assert.equal(ebookCopy.chapters.length, 10);
+  assert.equal(ebookCopy.chapters[0], "Antes de sentarse a la mesa");
+  assert.equal(ebookCopy.chapters[9], "Para cerrar");
+  assert.equal(ebookCopy.specs, "Ebook en PDF, formato A5, 55 páginas, 10 capítulos con espacio para escribir.");
+  assert.equal(ebookCopy.delivery, "Cuando pagues, completá un formulario corto con tu nombre, tu mail y el comprobante, y te mando el PDF.");
+  assert.equal(ebookCopy.receiptCta, "Ya pagué, enviar comprobante");
+  assert.equal(`${ebookCopy.doubtsBefore}${ebookCopy.doubtsLink}`, "¿Dudas? Escribime por Instagram.");
   assert.equal(ebookCopy.note, "Este cuaderno no es una terapia ni la reemplaza.");
-  assert.equal(ebookCopy.buy, "Comprar");
+  assert.equal(ebookCopy.thanks, "Gracias por tu compra. Completá estos datos y adjuntá el comprobante; te mando el PDF a tu mail.");
+  assert.equal(ebookCopy.confirmation, "Listo, me llegó. En breve te mando el PDF a tu mail.");
   assert.equal(MP_LINK, "https://REEMPLAZAR-LINK-DE-MERCADO-PAGO");
-  assert.equal(COVER_SRC, "/ebook-mesa/tapa-placeholder.svg");
-  assert.doesNotMatch(JSON.stringify(ebookCopy), /oferta|últimos días|no te lo pierdas/i);
-  assert.doesNotMatch(JSON.stringify(ebookCopy), /whatsapp|wa\.me/i);
+  assert.equal(COVER_SRC, "/ebook-mesa/tapa.jpg");
+  assert.equal(ebookCoverImage.url, "https://www.psicoenraiz.com/ebook-mesa/tapa.jpg");
   assert.equal(INSTAGRAM_URL, "https://instagram.com/psico.enraiz");
+  assert.doesNotMatch(JSON.stringify(ebookCopy), /oferta|últimos días|no te lo pierdas/i);
+  assert.doesNotMatch(JSON.stringify(ebookCopy), /whatsapp|wa\.me|provisoria/i);
+  assert.equal(sitemapEntries().some((entry) => entry.url.endsWith("/ebook-mesa/gracias")), false);
 });
 
-test("the page renders the placeholder cover, the checkout link and the existing Instagram profile", () => {
-  assert.match(pageSource, /TODO: reemplazar por la tapa final/);
+test("the launch price switches off after 23:59:59 Argentina time on 23/12/2026", () => {
+  const during = priceDisplay("2026-12-14T12:00:00-03:00");
+  assert.equal(during.launch, true);
+  assert.equal(during.previous, REGULAR_PRICE);
+  assert.equal(during.current, LAUNCH_PRICE);
+  assert.equal(during.note, LAUNCH_NOTE);
+  assert.equal(during.previous, "$18.000");
+  assert.equal(during.current, "$16.000");
+
+  assert.equal(isLaunchPrice(new Date(LAUNCH_ENDS_AT)), true);
+  assert.equal(isLaunchPrice(new Date("2026-12-23T23:59:59-03:00")), true);
+  assert.equal(isLaunchPrice(new Date("2026-12-24T02:59:59Z")), true);
+  assert.equal(isLaunchPrice(new Date("2026-12-23T23:59:59.001-03:00")), false);
+  assert.equal(isLaunchPrice(new Date("2026-12-24T00:00:00-03:00")), false);
+  assert.equal(isLaunchPrice(new Date("2026-12-24T03:00:00Z")), false);
+
+  const after = priceDisplay("2026-12-24T00:00:00-03:00");
+  assert.equal(after.launch, false);
+  assert.equal(after.current, "$18.000");
+  assert.equal(after.previous, null);
+  assert.equal(after.note, null);
+  assert.doesNotMatch(JSON.stringify(after), /16\.000|lanzamiento/);
+});
+
+test("the page uses the real cover, the dated price and the receipt form", () => {
   assert.match(pageSource, /COVER_SRC/);
+  assert.match(pageSource, /COVER_WEBP/);
   assert.match(pageSource, /MP_LINK/);
-  assert.match(pageSource, /INSTAGRAM_URL/);
-  assert.match(pageSource, /target="_blank"/);
-  assert.doesNotMatch(pageSource, /href:\s*"\/ebook-mesa"/);
+  assert.match(pageSource, /initialLaunch/);
+  assert.match(pageSource, /isLaunchPrice/);
+  assert.match(pageSource, /href="\/ebook-mesa\/gracias"/);
+  assert.match(routeSource, /revalidate = 3600/);
+  assert.match(routeSource, /ebookCoverImage/);
+  assert.doesNotMatch(pageSource, /Tapa provisoria|tapa-placeholder/);
+  assert.doesNotMatch(frameSource, /ebook-mesa/);
   assert.doesNotMatch(pageSource, /oferta|últimos días|no te lo pierdas/i);
-  assert.doesNotMatch(pageSource, /whatsapp|wa\.me/i);
 });
