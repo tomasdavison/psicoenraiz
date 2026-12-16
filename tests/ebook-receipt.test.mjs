@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CONTACT_ENDPOINT } from "../lib/send-contact.mjs";
-import { RECEIPT_ENDPOINT, RECEIPT_NEXT, receiptSubject, sendReceipt } from "../lib/ebook-receipt.mjs";
+import { readFileSync } from "node:fs";
+import { RECEIPT_ACTION, RECEIPT_MAX_BYTES, RECEIPT_NEXT, validateReceipt } from "../lib/ebook-receipt.mjs";
 
 function file(name, type, bytes = 32) {
   return new File([new Uint8Array(bytes)], name, { type });
@@ -13,59 +13,46 @@ const valid = {
   file: file("comprobante.pdf", "application/pdf"),
 };
 
-test("a receipt email goes to the same FormSubmit address with the file attached", async () => {
-  assert.equal(RECEIPT_ENDPOINT, CONTACT_ENDPOINT);
-  assert.equal(RECEIPT_ENDPOINT, "https://formsubmit.co/ajax/lic.juliana.nl@gmail.com");
-  let outgoing;
-  const fetcher = async (url, options) => {
-    outgoing = { url, options };
-    return Response.json({ success: "true", message: "Email sent" });
-  };
-  await sendReceipt(valid, { fetcher });
-  assert.equal(outgoing.url, CONTACT_ENDPOINT);
-  assert.equal(outgoing.options.method, "POST");
-  assert.equal(outgoing.options.credentials, "omit");
-  assert.equal(outgoing.options.headers["Content-Type"], undefined);
-  assert.equal(outgoing.options.headers.Accept, "application/json");
-  const body = outgoing.options.body;
-  assert.ok(body instanceof FormData);
-  assert.equal(body.get("_subject"), "Compra ebook La mesa de las fiestas — Ana Pérez");
-  assert.equal(body.get("_subject"), receiptSubject("Ana Pérez"));
-  assert.equal(body.get("_next"), RECEIPT_NEXT);
-  assert.equal(body.get("_replyto"), "ana@example.com");
-  assert.equal(body.get("email"), "ana@example.com");
-  assert.equal(body.get("name"), "Ana Pérez");
-  assert.equal(body.get("website"), null);
-  const attachment = body.get("attachment");
-  assert.equal(attachment.name, "comprobante.pdf");
-  assert.equal(attachment.type, "application/pdf");
+const formSource = readFileSync(new URL("../components/EbookReceiptForm.js", import.meta.url), "utf8");
+
+test("the receipt form posts the file as a normal multipart form", () => {
+  assert.equal(RECEIPT_ACTION, "https://formsubmit.co/lic.juliana.nl@gmail.com");
+  assert.equal(RECEIPT_NEXT, "https://www.psicoenraiz.com/ebook-mesa/gracias?enviado=1");
+  assert.match(formSource, /action=\{RECEIPT_ACTION\}/);
+  assert.match(formSource, /method="POST"/);
+  assert.match(formSource, /encType="multipart\/form-data"/);
+  assert.match(formSource, /name="attachment"/);
+  assert.match(formSource, /type="file"/);
+  assert.match(formSource, /accept="image\/\*,\.pdf,application\/pdf"/);
+  assert.match(formSource, /name="_next" value=\{RECEIPT_NEXT\}/);
+  assert.match(formSource, /name="_subject"/);
+  assert.match(formSource, /name="_captcha"/);
+  assert.match(formSource, /name="_template"/);
+  assert.match(formSource, /name="Cuaderno"/);
+  assert.match(formSource, /name="website"/);
+  assert.match(formSource, /validateReceipt/);
+  assert.match(formSource, /ebookCopy\.confirmation/);
+  assert.doesNotMatch(formSource, /sendReceipt|formsubmit\.co\/ajax|fetch\(/);
 });
 
-test("an image is accepted and a honeypot, a text file or a huge file is not sent", async () => {
-  let calls = 0;
-  const fetcher = async () => {
-    calls += 1;
-    return Response.json({ success: true });
-  };
-  await sendReceipt({ ...valid, file: file("pago.jpg", "image/jpeg") }, { fetcher });
-  assert.equal(calls, 1);
+test("an image or pdf is accepted; a honeypot, a text file or a huge file is not", () => {
+  assert.equal(validateReceipt(valid).data.file.name, "comprobante.pdf");
+  assert.ok(validateReceipt({ ...valid, file: file("pago.jpg", "image/jpeg") }).data);
+  assert.ok(validateReceipt({ ...valid, file: file("pago.pdf", "application/octet-stream") }).data);
+  assert.equal(validateReceipt({ ...valid, file: file("justo.pdf", "application/pdf", RECEIPT_MAX_BYTES) }).data.file.size, RECEIPT_MAX_BYTES);
+
+  const huge = validateReceipt({ ...valid, file: file("grande.pdf", "application/pdf", RECEIPT_MAX_BYTES + 1) });
+  assert.match(huge.error, /El archivo es muy pesado/);
+  assert.match(huge.error, /8 MB/);
 
   for (const change of [
     { website: "https://spam.example" },
     { file: file("notas.txt", "text/plain") },
-    { file: file("grande.pdf", "application/pdf", 8 * 1024 * 1024 + 1) },
+    { file: file("grande.pdf", "application/pdf", RECEIPT_MAX_BYTES + 1) },
     { file: null },
     { email: "no-es-un-mail" },
     { name: "" },
   ]) {
-    await assert.rejects(sendReceipt({ ...valid, ...change }, { fetcher }));
+    assert.ok(validateReceipt({ ...valid, ...change }).error);
   }
-  assert.equal(calls, 1);
-});
-
-test("a failed delivery does not look like a sent receipt", async () => {
-  await assert.rejects(
-    sendReceipt(valid, { fetcher: async () => Response.json({ success: false, message: "no" }) }),
-    /confirmar el envío/
-  );
 });
