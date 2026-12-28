@@ -14,7 +14,7 @@ function BuyLink({ href }) {
 }
 
 function EbookPrice({ launch }) {
-  const price = priceDisplay(launch ? LAUNCH_ENDS_AT : "2026-12-24T00:00:00-03:00");
+  const price = priceDisplay(launch ? LAUNCH_ENDS_AT : "2027-01-05T00:00:00-03:00");
 
   return (
     <>
@@ -29,7 +29,7 @@ function EbookPrice({ launch }) {
 
 export default function EbookMesaPage({ initialLaunch }) {
   const [launch, setLaunch] = useState(initialLaunch);
-  const when = launch ? LAUNCH_ENDS_AT : "2026-12-24T00:00:00-03:00";
+  const when = launch ? LAUNCH_ENDS_AT : "2027-01-05T00:00:00-03:00";
   const buyHref = checkoutLink(when);
 
   useEffect(() => {
