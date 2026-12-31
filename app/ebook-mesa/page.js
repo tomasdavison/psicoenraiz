@@ -3,7 +3,7 @@ import { isLaunchPrice } from "@/lib/ebook-mesa.mjs";
 import { ebookCoverImage, ebookMeta, openGraph } from "@/lib/seo.mjs";
 
 // The launch price also flips in the browser, so a cached page corrects itself
-// after 23/12 23:59 (hora de Argentina) without waiting for the next rebuild.
+// after 4/1 23:59 (hora de Argentina) without waiting for the next rebuild.
 export const revalidate = 3600;
 
 export const metadata = {

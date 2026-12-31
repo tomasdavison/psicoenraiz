@@ -45,7 +45,7 @@ test("the sales page keeps the approved copy and a single placeholder checkout l
   assert.equal(sitemapEntries().some((entry) => entry.url.endsWith("/ebook-mesa/gracias")), false);
 });
 
-test("the launch price switches off after 23:59:59 Argentina time on 23/12/2026", () => {
+test("the launch price switches off after 23:59:59 Argentina time on 4/1/2027", () => {
   const during = priceDisplay("2026-12-14T12:00:00-03:00");
   assert.equal(during.launch, true);
   assert.equal(during.previous, REGULAR_PRICE);
@@ -55,13 +55,13 @@ test("the launch price switches off after 23:59:59 Argentina time on 23/12/2026"
   assert.equal(during.current, "$16.000");
 
   assert.equal(isLaunchPrice(new Date(LAUNCH_ENDS_AT)), true);
-  assert.equal(isLaunchPrice(new Date("2026-12-23T23:59:59-03:00")), true);
-  assert.equal(isLaunchPrice(new Date("2026-12-24T02:59:59Z")), true);
-  assert.equal(isLaunchPrice(new Date("2026-12-23T23:59:59.001-03:00")), false);
-  assert.equal(isLaunchPrice(new Date("2026-12-24T00:00:00-03:00")), false);
-  assert.equal(isLaunchPrice(new Date("2026-12-24T03:00:00Z")), false);
+  assert.equal(isLaunchPrice(new Date("2027-01-04T23:59:59-03:00")), true);
+  assert.equal(isLaunchPrice(new Date("2027-01-05T02:59:59Z")), true);
+  assert.equal(isLaunchPrice(new Date("2027-01-04T23:59:59.001-03:00")), false);
+  assert.equal(isLaunchPrice(new Date("2027-01-05T00:00:00-03:00")), false);
+  assert.equal(isLaunchPrice(new Date("2027-01-05T03:00:00Z")), false);
 
-  const after = priceDisplay("2026-12-24T00:00:00-03:00");
+  const after = priceDisplay("2027-01-05T00:00:00-03:00");
   assert.equal(after.launch, false);
   assert.equal(after.current, "$18.000");
   assert.equal(after.previous, null);
@@ -71,7 +71,7 @@ test("the launch price switches off after 23:59:59 Argentina time on 23/12/2026"
 
 test("both buy buttons follow the price and keep the launch link until the regular one exists", () => {
   const during = "2026-12-14T12:00:00-03:00";
-  const after = "2026-12-24T00:00:00-03:00";
+  const after = "2027-01-05T00:00:00-03:00";
   assert.equal(checkoutLink(during), MP_LINK);
   assert.equal(checkoutLink(during, "https://mpago.la/regular"), MP_LINK);
   assert.equal(checkoutLink(after), MP_LINK);
